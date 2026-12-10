@@ -98,6 +98,7 @@ public class VerifyUsers_Page extends javax.swing.JFrame {
         });
         getContentPane().add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(443, 98, 465, -1));
 
+        tblUsers.setFont(new java.awt.Font("Times New Roman", 0, 16)); // NOI18N
         tblUsers.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -113,7 +114,7 @@ public class VerifyUsers_Page extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblUsers);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 171, 1342, 485));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 170, 1060, 470));
 
         jLabel3.setFont(new java.awt.Font("Algerian", 0, 36)); // NOI18N
         jLabel3.setText("*Click on row to change status ");

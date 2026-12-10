@@ -123,24 +123,24 @@ public class UserDao {
     
     public static List<Object[]> getUsersForVerification(String search) {
     List<Object[]> list = new ArrayList<>();
-    try (Connection con = ConnectionProviderClass.getcon()) {
-        PreparedStatement ps = con.prepareStatement(
-            "SELECT user_id, user_name, email, phone_no, address, security_question, "
-            + "COALESCE(status,'pending') FROM users "
-            + "WHERE user_name ILIKE ? OR email ILIKE ? OR CAST(phone_no AS TEXT) LIKE ? "
-            + "ORDER BY user_id");
-        String s = "%" + search + "%";
-        ps.setString(1, s);
-        ps.setString(2, s);
-        ps.setString(3, s);
-        ResultSet rs = ps.executeQuery();
-        while (rs.next()) {
-            list.add(new Object[]{rs.getInt(1), rs.getString(2), rs.getString(3),
-                rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7)});
+        try (Connection con = ConnectionProviderClass.getcon()) {
+            PreparedStatement ps = con.prepareStatement(
+                "SELECT user_id, user_name, email, phone_no, address, security_question, "
+                + "COALESCE(status,'pending') FROM users "
+                + "WHERE user_name ILIKE ? OR email ILIKE ? OR CAST(phone_no AS TEXT) LIKE ? "
+                + "ORDER BY user_id");
+            String s = "%" + search + "%";
+            ps.setString(1, s);
+            ps.setString(2, s);
+            ps.setString(3, s);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Object[]{rs.getInt(1), rs.getString(2), rs.getString(3),
+                    rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7)});
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
         }
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
-    }
     return list;
     }
 
@@ -149,6 +149,43 @@ public class UserDao {
             PreparedStatement ps = con.prepareStatement("UPDATE users SET status=? WHERE user_id=?");
             ps.setString(1, status);
             ps.setInt(2, id);
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+            return false;
+        }
+    }
+    
+    public static User getByEmail(String email) {
+        try (Connection con = ConnectionProviderClass.getcon()) {
+            PreparedStatement ps = con.prepareStatement(
+                "SELECT user_id, user_name, email, phone_no FROM users WHERE LOWER(email)=LOWER(?)");
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                User u = new User();
+                u.setUser_id(rs.getInt(1));
+                u.setUser_name(rs.getString(2));
+                u.setEmail(rs.getString(3));
+                u.setPhone_no(rs.getString(4));
+                return u;
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+        }
+    return null;
+    }
+    
+    public static boolean changePassword(String email, String oldPass, String newPass) {
+    boolean admin = isAdmin(email);
+    String sql = admin
+        ? "UPDATE admin SET password=? WHERE email_id=? AND password=?"
+        : "UPDATE users SET password=? WHERE email=? AND password=?";
+        try (Connection con = ConnectionProviderClass.getcon()) {
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, hash(newPass));
+            ps.setString(2, email);
+            ps.setString(3, hash(oldPass));
             return ps.executeUpdate() > 0;
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());

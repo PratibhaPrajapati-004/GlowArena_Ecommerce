@@ -16,13 +16,26 @@ public class Main_Page extends javax.swing.JFrame {
      */
     public Main_Page() {
         initComponents();
+//        javax.swing.JPanel content = (javax.swing.JPanel) getContentPane();
+//        content.setPreferredSize(new java.awt.Dimension(1366, 768));
+//        javax.swing.JPanel holder = new javax.swing.JPanel(new java.awt.GridBagLayout());
+//        holder.add(content);
+//        setContentPane(holder);
+//        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        
         
     }
     public Main_Page(String userEmail) {
-    initComponents();
-    email = userEmail;
+        initComponents();
+//        javax.swing.JPanel content = (javax.swing.JPanel) getContentPane();
+//        content.setPreferredSize(new java.awt.Dimension(1366, 768));
+//        javax.swing.JPanel holder = new javax.swing.JPanel(new java.awt.GridBagLayout());
+//        holder.add(content);
+//        setContentPane(holder);
+//        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        email = userEmail;
 
-    boolean admin = dao.UserDao.isAdmin(email);
+        boolean admin = dao.UserDao.isAdmin(email);
 
     // admin-only buttons
     btnManageCategory.setVisible(admin);
@@ -32,7 +45,7 @@ public class Main_Page extends javax.swing.JFrame {
 
     // user-only buttons
     btnPlaceOrder.setVisible(!admin);
-    btnViewOrders.setVisible(!admin);
+    btnViewOrders.setVisible(true);
     }
 
     /**
@@ -54,10 +67,12 @@ public class Main_Page extends javax.swing.JFrame {
         btnNewProduct = new javax.swing.JButton();
         btnViewEditDeleteProduct = new javax.swing.JButton();
         btnVerifyUsers = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setUndecorated(true);
+        setPreferredSize(new java.awt.Dimension(1366, 768));
+        setSize(new java.awt.Dimension(1366, 768));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/close.png"))); // NOI18N
@@ -158,9 +173,8 @@ public class Main_Page extends javax.swing.JFrame {
         });
         getContentPane().add(btnVerifyUsers, new org.netbeans.lib.awtextra.AbsoluteConstraints(979, 702, -1, -1));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/GlowArena_homepage_background_1366x768.png"))); // NOI18N
-        jLabel1.setText("jLabel1");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1370, -1));
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Elegant Mint Shopping Cart Banner.png"))); // NOI18N
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -171,6 +185,7 @@ public class Main_Page extends javax.swing.JFrame {
             "Do you really want to logout?", "Logout",
             javax.swing.JOptionPane.YES_NO_OPTION);
         if (a == javax.swing.JOptionPane.YES_OPTION) {
+            Session.email = "";
             dispose();
             new Login_Page().setVisible(true);
         }
@@ -178,14 +193,27 @@ public class Main_Page extends javax.swing.JFrame {
 
     private void btnPlaceOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlaceOrderActionPerformed
         // TODO add your handling code here:
+        new PlaceOrder_Page(email).setVisible(true);
+
+        PlaceOrder_Page pop = new PlaceOrder_Page();
+
+        pop.setLocationRelativeTo(null);
+
+        pop.setVisible(true);
     }//GEN-LAST:event_btnPlaceOrderActionPerformed
 
     private void btnViewOrdersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewOrdersActionPerformed
         // TODO add your handling code here:
+        ViewOrders_Page obj = new ViewOrders_Page();
+
+        obj.setLocationRelativeTo(null);
+
+        obj.setVisible(true);
     }//GEN-LAST:event_btnViewOrdersActionPerformed
 
     private void btnChangePasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChangePasswordActionPerformed
         // TODO add your handling code here:
+        new ChangePassword_Page(email).setVisible(true);
     }//GEN-LAST:event_btnChangePasswordActionPerformed
 
     private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
@@ -278,6 +306,6 @@ public class Main_Page extends javax.swing.JFrame {
     private javax.swing.JButton btnViewEditDeleteProduct;
     private javax.swing.JButton btnViewOrders;
     private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }

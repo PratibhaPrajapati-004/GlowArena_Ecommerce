@@ -65,6 +65,7 @@ public class Login_Page extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
@@ -159,6 +160,7 @@ public class Login_Page extends javax.swing.JFrame {
         getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
@@ -174,6 +176,7 @@ public class Login_Page extends javax.swing.JFrame {
 
         // admin login first
         if (dao.UserDao.ADMIN_LOGIN(email, password)) {
+            Session.email = email;
             new Main_Page(email).setVisible(true);
             dispose();
             return;
@@ -196,6 +199,7 @@ public class Login_Page extends javax.swing.JFrame {
                     "Message", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
+        Session.email = email;
         new Main_Page(email).setVisible(true);
         dispose();
         
