@@ -204,7 +204,7 @@ public class ViewOrders_Page extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblOrders);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 200, 1316, 451));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 200, 950, 430));
 
         jLabel4.setFont(new java.awt.Font("Algerian", 1, 36)); // NOI18N
         jLabel4.setText("*Click on row to open bill");

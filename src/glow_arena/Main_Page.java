@@ -10,42 +10,32 @@ package glow_arena;
  * @author PRATIBHA
  */
 public class Main_Page extends javax.swing.JFrame {
+
     public String email;
+
     /**
      * Creates new form Main_Page
      */
     public Main_Page() {
         initComponents();
-//        javax.swing.JPanel content = (javax.swing.JPanel) getContentPane();
-//        content.setPreferredSize(new java.awt.Dimension(1366, 768));
-//        javax.swing.JPanel holder = new javax.swing.JPanel(new java.awt.GridBagLayout());
-//        holder.add(content);
-//        setContentPane(holder);
-//        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
-        
-        
+
     }
+
     public Main_Page(String userEmail) {
         initComponents();
-//        javax.swing.JPanel content = (javax.swing.JPanel) getContentPane();
-//        content.setPreferredSize(new java.awt.Dimension(1366, 768));
-//        javax.swing.JPanel holder = new javax.swing.JPanel(new java.awt.GridBagLayout());
-//        holder.add(content);
-//        setContentPane(holder);
-//        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         email = userEmail;
 
         boolean admin = dao.UserDao.isAdmin(email);
 
-    // admin-only buttons
-    btnManageCategory.setVisible(admin);
-    btnNewProduct.setVisible(admin);
-    btnViewEditDeleteProduct.setVisible(admin);
-    btnVerifyUsers.setVisible(admin);
+        // admin-only buttons
+        btnManageCategory.setVisible(admin);
+        btnNewProduct.setVisible(admin);
+        btnViewEditDeleteProduct.setVisible(admin);
+        btnVerifyUsers.setVisible(admin);
 
-    // user-only buttons
-    btnPlaceOrder.setVisible(!admin);
-    btnViewOrders.setVisible(true);
+        // user-only buttons
+        btnPlaceOrder.setVisible(true);
+        btnViewOrders.setVisible(true);
     }
 
     /**
@@ -182,8 +172,8 @@ public class Main_Page extends javax.swing.JFrame {
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         // TODO add your handling code here:
         int a = javax.swing.JOptionPane.showConfirmDialog(this,
-            "Do you really want to logout?", "Logout",
-            javax.swing.JOptionPane.YES_NO_OPTION);
+                "Do you really want to logout?", "Logout",
+                javax.swing.JOptionPane.YES_NO_OPTION);
         if (a == javax.swing.JOptionPane.YES_OPTION) {
             Session.email = "";
             dispose();
@@ -219,8 +209,8 @@ public class Main_Page extends javax.swing.JFrame {
     private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
         // TODO add your handling code here:
         int a = javax.swing.JOptionPane.showConfirmDialog(this,
-            "Do you really want to close the application?", "Exit",
-            javax.swing.JOptionPane.YES_NO_OPTION);
+                "Do you really want to close the application?", "Exit",
+                javax.swing.JOptionPane.YES_NO_OPTION);
         if (a == javax.swing.JOptionPane.YES_OPTION) {
             System.exit(0);
         }
@@ -228,8 +218,8 @@ public class Main_Page extends javax.swing.JFrame {
 
     private void btnManageCategoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageCategoryActionPerformed
         // TODO add your handling code here:
-         ManageCategory_Page categoryPage =
-                new ManageCategory_Page();
+        ManageCategory_Page categoryPage
+                = new ManageCategory_Page();
 
         categoryPage.setVisible(true);
     }//GEN-LAST:event_btnManageCategoryActionPerformed
@@ -239,19 +229,20 @@ public class Main_Page extends javax.swing.JFrame {
         NewProduct_Page obj = new NewProduct_Page();
         obj.setLocationRelativeTo(null);
         obj.setVisible(true);
-        
+
     }//GEN-LAST:event_btnNewProductActionPerformed
 
     private void btnViewEditDeleteProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewEditDeleteProductActionPerformed
         // TODO add your handling code here:
-        ViewEditDeleteProduct_Page obj =
-                new ViewEditDeleteProduct_Page();
+        ViewEditDeleteProduct_Page obj
+                = new ViewEditDeleteProduct_Page();
 
         obj.setLocationRelativeTo(null);
         obj.setVisible(true);
     }//GEN-LAST:event_btnViewEditDeleteProductActionPerformed
 
     private void btnVerifyUsersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerifyUsersActionPerformed
+        new VerifyUsers_Page().setVisible(true);
         // TODO add your handling code here:
     }//GEN-LAST:event_btnVerifyUsersActionPerformed
 

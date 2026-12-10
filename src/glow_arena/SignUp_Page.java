@@ -14,6 +14,7 @@ import javax.swing.JOptionPane;
 public class SignUp_Page extends javax.swing.JFrame {
 
     public String emailPattern = "^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$";
+    public String phonePattern = "^[6-9][0-9]{9}$";
     /**
      * Creates new form SignUp_Page
      */
@@ -40,7 +41,7 @@ public class SignUp_Page extends javax.swing.JFrame {
         String password = txtPassword.getText();
         String securityAnswer = txtSecurityAnswer.getText().trim();
 
-        if (!user_name.equals("") && email.matches(emailPattern) && phone_no.matches("\\d{10}") && !password.equals("") && !securityAnswer.isEmpty()) {
+        if (!user_name.equals("") && email.matches(emailPattern) && phone_no.matches(phonePattern) && !password.equals("") && !securityAnswer.isEmpty()) {
             btnSave.setEnabled(true);
         } else {
             btnSave.setEnabled(false);
@@ -227,7 +228,9 @@ public class SignUp_Page extends javax.swing.JFrame {
         if (users == null) {
             JOptionPane.showMessageDialog(null, "<html><b style = \"colot:red\">Fill All Details <b></html>", "Message", JOptionPane.ERROR_MESSAGE);
         } else {
-            setVisible(false);
+            JOptionPane.showConfirmDialog(this, "Registration Successful! Please Wait for admin approval.");
+            new Login_Page().setVisible(true);
+            dispose();
 
         }
     }//GEN-LAST:event_btnSaveActionPerformed
